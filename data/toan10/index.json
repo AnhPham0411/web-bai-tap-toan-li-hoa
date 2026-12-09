@@ -231,5 +231,86 @@
       "id": "vd",
       "label": "Vận dụng"
     }
-  ]
+  ],
+  "exam": {
+    "note": "Cấu trúc theo CV 7991/BGDĐT-GDTrH: 7 điểm trắc nghiệm khách quan, 3 điểm vận dụng; nhận biết + thông hiểu 70%, vận dụng 30%.",
+    "durationMin": 90,
+    "parts": [
+      {
+        "id": "p1",
+        "title": "Phần I. Trắc nghiệm nhiều lựa chọn",
+        "set": "mc",
+        "levels": [
+          "nb",
+          "th"
+        ],
+        "count": 20,
+        "points": 5
+      },
+      {
+        "id": "p2",
+        "title": "Phần II. Trả lời ngắn",
+        "set": "short",
+        "levels": [
+          "nb",
+          "th"
+        ],
+        "count": 4,
+        "points": 2
+      },
+      {
+        "id": "p3",
+        "title": "Phần III. Vận dụng",
+        "set": "short",
+        "levels": [
+          "vd"
+        ],
+        "count": 3,
+        "points": 3,
+        "fallbackSets": [
+          "mc"
+        ]
+      }
+    ],
+    "papers": [
+      {
+        "id": "gk1",
+        "title": "Giữa học kì 1",
+        "chapters": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      },
+      {
+        "id": "ck1",
+        "title": "Cuối học kì 1",
+        "chapters": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5"
+        ]
+      },
+      {
+        "id": "gk2",
+        "title": "Giữa học kì 2",
+        "chapters": [
+          "c6",
+          "c7"
+        ]
+      },
+      {
+        "id": "ck2",
+        "title": "Cuối học kì 2",
+        "chapters": [
+          "c6",
+          "c7",
+          "c8",
+          "c9"
+        ]
+      }
+    ]
+  }
 }

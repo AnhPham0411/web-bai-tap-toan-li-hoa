@@ -3,6 +3,7 @@ import { getTheme, setTheme, getActiveSubjectId } from './store.js';
 import { renderHome, bindHome } from './views/home.js';
 import { renderTheory } from './views/theory.js';
 import * as practice from './views/practice.js';
+import * as exam from './views/exam.js';
 
 const app = document.getElementById('app');
 let ctx = null;
@@ -124,6 +125,31 @@ async function route() {
       practice.clearSession();
       app.innerHTML = practice.renderSetup(ctx, query);
       practice.bindSetup(ctx, app);
+      return;
+    }
+
+    if (first === 'thi-thu') {
+      setActiveNav('exam');
+      const sub = rest[0];
+      const live = exam.hasSession() && exam.sessionSubject() === ctx.subject.id;
+
+      if (sub === 'lam-bai') {
+        if (!live) { location.hash = '#/thi-thu'; return; }
+        app.innerHTML = exam.renderExamQuiz();
+        exam.bindExamQuiz(ctx, app);
+        return;
+      }
+
+      if (sub === 'ket-qua') {
+        if (!live) { location.hash = '#/thi-thu'; return; }
+        app.innerHTML = exam.renderExamResult();
+        exam.bindExamResult(ctx, app);
+        return;
+      }
+
+      exam.clearSession();
+      app.innerHTML = exam.renderExamSetup(ctx);
+      exam.bindExamSetup(ctx, app);
       return;
     }
 
